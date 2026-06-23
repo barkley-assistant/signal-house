@@ -20,4 +20,4 @@ export interface TokenUsageRow {
   collectedAt: string
 }
 
-export type TokenUsageInsert = TokenUsageRow
+
