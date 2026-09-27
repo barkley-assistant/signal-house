@@ -95,7 +95,7 @@ export async function dailyModelTrendHandler(deps: ApiDeps, req: Request): Promi
 /** GET /api/daily/model-share — top-N models by window tokens plus an
  *  Others rollup, per day. Powers the "most used models" line chart next
  *  to the cost/token trend. Same window semantics as /api/daily/spend;
- *  `top` defaults to 5 (clamped 1..12). Token-only: the ranking and the
+ *  `top` defaults to 8 (clamped 1..12). Token-only: the ranking and the
  *  chart are about usage volume, cost stays on the sibling charts. */
 export async function dailyModelShareHandler(deps: ApiDeps, req: Request): Promise<Response> {
   const url = new URL(req.url);

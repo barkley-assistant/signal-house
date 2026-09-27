@@ -218,11 +218,12 @@ export interface ModelSharePoint {
 }
 
 /** Load the top-models-by-tokens daily share trend for the Agent Spend
- *  chart (top 8 + Others rollup — the operator's pick for the overview).
+ *  chart (top 12 + Others rollup — the API's max; past that the stacked
+ *  bands are sub-1% slivers and the Others rollup earns its keep).
  *  Empty array on failure — the chart hides rather than erroring. */
 export async function loadModelShare(days: WindowDays): Promise<ModelSharePoint[]> {
   try {
-    const res = await fetchJson<{ points: ModelSharePoint[] }>(`/api/daily/model-share?days=${days}&top=8`);
+    const res = await fetchJson<{ points: ModelSharePoint[] }>(`/api/daily/model-share?days=${days}&top=12`);
     return res.points;
   } catch {
     return [];

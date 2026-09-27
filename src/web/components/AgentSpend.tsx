@@ -415,7 +415,7 @@ function DailyUsageChart() {
   );
 }
 
-/** Top models by window tokens — line chart of the top 5 models plus an
+/** Top models by window tokens — line chart of the top models plus an
  *  Others rollup, ranked by TOTAL tokens in the selected window. Same
  *  ECharts grammar as the cost/token chart (flush edges, same axes), one
  *  token axis, family-coloured lines via model-share-series. The chart
