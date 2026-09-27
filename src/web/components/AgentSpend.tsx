@@ -467,7 +467,9 @@ function ModelShareChart() {
         // Legend swatches read the top-level palette by series order —
         // modelShareSeries returns it already aligned with its series.
         color: [...built.palette],
-        grid: { left: 8, right: 28, top: 48, bottom: 28, containLabel: true },
+        // Wrapped legend needs ~2 rows (≈50px) of headroom on desktop —
+        // the plot starts below the legend instead of colliding with it.
+        grid: { left: 8, right: 28, top: 68, bottom: 28, containLabel: true },
         tooltip: {
           ...COMMON_TOOLTIP,
           ...touchAwareTooltip(),
@@ -509,10 +511,12 @@ function ModelShareChart() {
           splitLine: { lineStyle: { color: CHART_SPLIT_LINE } },
         },
         legend: {
-          // Scroll legend: half-width panels with 6 series and long model
-          // names would wrap and collide with the grid — one scrolling row
-          // keeps the layout stable.
-          type: "scroll",
+          // Plain (wrapping) legend: a scroll legend hides entries behind
+          // pagination (13 series = 2 pages, half the models invisible).
+          // Wrapping into rows keeps every model visible; grid.top below
+          // reserves the wrapped height so the plot doesn't collide. The
+          // old "half-width panels" justification is stale — the spend
+          // charts are full-width and stacked.
           data: built.names,
           orient: "horizontal",
           top: 0,
@@ -527,7 +531,9 @@ function ModelShareChart() {
           {
             query: { maxWidth: 480 },
             option: {
-              grid: { left: 8, right: 28, top: 48, bottom: 28, containLabel: true },
+              // Narrow screens wrap the 13-entry legend into ~4 rows
+              // (10px text) — reserve that height above the plot.
+              grid: { left: 8, right: 28, top: 92, bottom: 28, containLabel: true },
               legend: { textStyle: { fontSize: 10 } },
             },
           },
