@@ -373,6 +373,11 @@ function DailyUsageChart() {
           // onLegendToggle). Unknown/absent keys default to visible.
           selected: readLegendSelection(LEGEND_STORAGE_KEY),
           orient: "horizontal",
+          // Same centered 75% band as the model-share legend below — the
+          // two stacked charts read as one column, their legends should
+          // line up.
+          left: "center",
+          width: "75%",
           top: 0,
           right: 8,
           icon: "circle",
@@ -389,8 +394,19 @@ function DailyUsageChart() {
             query: { maxWidth: 480 },
             option: {
               grid: { left: 8, right: 28, top: 40, bottom: 24, containLabel: true },
-              legend: { textStyle: { fontSize: 10 } },
+              // Full-width legend on narrow screens: the 75% desktop band
+              // would force the 13 model entries into extra wrap rows.
+              legend: { textStyle: { fontSize: 10 }, left: 0, width: "100%" },
             },
+          },
+          {
+            // ECharts 6.1.0 does NOT revert merged media-query legend keys
+            // when the query stops matching (a 1280→390→1280 resize leaves
+            // the legend pinned to the mobile override). Re-assert the
+            // desktop position explicitly so the paired states are
+            // deterministic.
+            query: { minWidth: 481 },
+            option: { legend: { left: "center", width: "75%" } },
           },
         ],
         // Cost on the left axis, tokens+cache on the right — one shared pane,
@@ -516,9 +532,12 @@ function ModelShareChart() {
           // Wrapping into rows keeps every model visible; grid.top below
           // reserves the wrapped height so the plot doesn't collide. The
           // old "half-width panels" justification is stale — the spend
-          // charts are full-width and stacked.
+          // charts are full-width and stacked. Width 75% + centered keeps
+          // the legend from spanning the panel edge-to-edge.
           data: built.names,
           orient: "horizontal",
+          left: "center",
+          width: "75%",
           top: 0,
           right: 8,
           icon: "circle",
@@ -532,10 +551,17 @@ function ModelShareChart() {
             query: { maxWidth: 480 },
             option: {
               // Narrow screens wrap the 13-entry legend into ~4 rows
-              // (10px text) — reserve that height above the plot.
+              // (10px text) — reserve that height above the plot. Full
+              // legend width too, same reason as the cost chart above.
               grid: { left: 8, right: 28, top: 92, bottom: 28, containLabel: true },
-              legend: { textStyle: { fontSize: 10 } },
+              legend: { textStyle: { fontSize: 10 }, left: 0, width: "100%" },
             },
+          },
+          {
+            // Same ECharts media-revert quirk as the cost chart above:
+            // re-assert the desktop legend band when wide again.
+            query: { minWidth: 481 },
+            option: { legend: { left: "center", width: "75%" } },
           },
         ],
         series: built.series,
