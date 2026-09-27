@@ -373,11 +373,11 @@ function DailyUsageChart() {
           // onLegendToggle). Unknown/absent keys default to visible.
           selected: readLegendSelection(LEGEND_STORAGE_KEY),
           orient: "horizontal",
-          // Same centered 75% band as the model-share legend below — the
-          // two stacked charts read as one column, their legends should
-          // line up.
-          left: "center",
-          width: "75%",
+          // Same left-aligned 60% band as the model-share legend below —
+          // the two stacked charts read as one column, their legends
+          // should line up.
+          left: 0,
+          width: "60%",
           top: 0,
           right: 8,
           icon: "circle",
@@ -406,7 +406,7 @@ function DailyUsageChart() {
             // desktop position explicitly so the paired states are
             // deterministic.
             query: { minWidth: 481 },
-            option: { legend: { left: "center", width: "75%" } },
+            option: { legend: { left: 0, width: "60%" } },
           },
         ],
         // Cost on the left axis, tokens+cache on the right — one shared pane,
@@ -532,12 +532,12 @@ function ModelShareChart() {
           // Wrapping into rows keeps every model visible; grid.top below
           // reserves the wrapped height so the plot doesn't collide. The
           // old "half-width panels" justification is stale — the spend
-          // charts are full-width and stacked. Width 75% + centered keeps
-          // the legend from spanning the panel edge-to-edge.
+          // charts are full-width and stacked. Width 60% + left-aligned
+          // keeps the legend from spanning the panel edge-to-edge.
           data: built.names,
           orient: "horizontal",
-          left: "center",
-          width: "75%",
+          left: 0,
+          width: "60%",
           top: 0,
           right: 8,
           icon: "circle",
@@ -561,7 +561,7 @@ function ModelShareChart() {
             // Same ECharts media-revert quirk as the cost chart above:
             // re-assert the desktop legend band when wide again.
             query: { minWidth: 481 },
-            option: { legend: { left: "center", width: "75%" } },
+            option: { legend: { left: 0, width: "60%" } },
           },
         ],
         series: built.series,
